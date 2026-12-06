@@ -5,32 +5,48 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
+<p>Google Scholar: <a href="https://scholar.google.com/citations?hl=en&user=tbK9jl4AAAAJ&view_op=list_works&sortby=pubdate">Junteng Liu Google Scholar profile</a></p>
 
-{% include base_path %}
+<h2>First-Author Publications</h2>
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
+<h3>2025</h3>
+<ol>
+  <li>
+    <p><strong>SynLogic: Synthesizing Verifiable Reasoning Data at Scale for Learning Logical Reasoning and Beyond</strong> (First author: Junteng Liu; Published on Arxiv)</p>
+    <p>Co-authors: Yuanxiang Fan, Zhuo Jiang, Han Ding, Yongyi Hu, Chi Zhang, Yiqi Shi, Shitong Weng, Aili Chen, Shiqi Chen, Yunan Huang, Mozhi Zhang, Pengyu Zhao, Junjie Yan, Junxian He. A GitHub code repository is available.</p>
+  </li>
+  <li>
+    <p><strong>On the Perception Bottleneck of VLMs for Chart Understanding</strong> (First author: Junteng Liu; Published on Arxiv)</p>
+    <p>Co-authors: Weihao Zeng, Xiwen Zhang, Yijun Wang, Zifei Shan, Junxian He. GitHub code repository: Vision4Chart.</p>
+  </li>
+</ol>
 
+<h3>2024</h3>
+<ol>
+  <li>
+    <p><strong>On the Universal Truthfulness Hyperplane Inside LLMs</strong> (EMNLP 2024; First author: Junteng Liu)</p>
+    <p>Co-authors: Shiqi Chen, Yu Cheng, Junxian He. GitHub code repository: Universal_Truthfulness_Hyperplane.</p>
+  </li>
+</ol>
 
+<h2>Co-Authored Publications</h2>
 
+<h3>2024</h3>
+<ol start="4">
+  <li>
+    <p><strong>In-Context Sharpness as Alerts: An Inner Representation Perspective for Hallucination Mitigation</strong> (ICML 2024)</p>
+    <p>Authors: Shiqi Chen, Miao Xiong, Junteng Liu, Zhengxuan Wu, Teng Xiao, Siyang Gao, Junxian He.</p>
+  </li>
+</ol>
+
+<h3>2023</h3>
+<ol start="5">
+  <li>
+    <p><strong>C-Eval: A Multi-Level Multi-Discipline Chinese Evaluation Suite for Foundation Models</strong> (NeurIPS 2023)</p>
+    <p>Authors: Yuzhen Huang, Yuzhuo Bai, Zhihao Zhu, Junlei Zhang, Jinghan Zhang, Tangjun Su, Junteng Liu, Chuancheng Lv, Yikai Zhang, Jiayi Lei, Yao Fu, Maosong Sun, Junxian He.</p>
+  </li>
+  <li>
+    <p><strong>Composing Parameter-Efficient Modules with Arithmetic Operations</strong> (NeurIPS 2023)</p>
+    <p>Authors: Jinghan Zhang, Shiqi Chen, Junteng Liu, Junxian He.</p>
+  </li>
+</ol>
