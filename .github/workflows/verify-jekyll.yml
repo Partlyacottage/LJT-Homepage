@@ -18,9 +18,21 @@ jobs:
           bundler-cache: true
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "/LJT-Homepage"
-      - name: Inspect output paths
+      - name: Verify rendered pages
         run: |
-          pwd
-          ls -la
-          find . -maxdepth 4 -type f -name 'index.html' | head -30
-          find . -maxdepth 3 -type d -name '_site' -print
+          set -e
+          test -f _site/index.html
+          test -f _site/publications/index.html
+          echo "PASS: home and publications HTML files exist"
+          grep -q "Junteng Liu" _site/index.html && echo "PASS: name on home"
+          grep -q "jliugi@connect.ust.hk" _site/index.html && echo "PASS: email on home"
+          grep -q "SynLogic" _site/index.html && echo "PASS: publications on home"
+          grep -q "author__name" _site/index.html && echo "PASS: sidebar rendered"
+          grep -q "SynLogic" _site/publications/index.html && echo "PASS: publication on publications page"
+          grep -q "<h2" _site/publications/index.html && echo "PASS: publication headings rendered"
+          grep -q "<ol" _site/publications/index.html && echo "PASS: publication lists rendered"
+          if grep -q "## 2025" _site/publications/index.html; then
+            echo "FAIL: raw Markdown remains on publications page"
+            exit 1
+          fi
+          echo "PASS: no raw Markdown heading on publications page"
