@@ -18,9 +18,9 @@ jobs:
           bundler-cache: true
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "/LJT-Homepage"
-      - name: Inspect rendered HTML
+      - name: Inspect output paths
         run: |
-          echo "INDEX MARKERS"
-          grep -n -E 'author__name|Junteng Liu|jliugi|SynLogic' _site/index.html | head -10 || true
-          echo "PUBLICATION MARKERS"
-          grep -n -E 'SynLogic|2025|<h2|<ol|##' _site/publications/index.html | head -40 || true
+          pwd
+          ls -la
+          find . -maxdepth 4 -type f -name 'index.html' | head -30
+          find . -maxdepth 3 -type d -name '_site' -print
