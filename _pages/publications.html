@@ -5,6 +5,7 @@ permalink: /publications/
 author_profile: true
 ---
 
+{% capture publications_content %}
 You can also find my articles on my [Google Scholar profile](https://scholar.google.com/citations?hl=en&user=tbK9jl4AAAAJ&view_op=list_works&sortby=pubdate).
 
 ## 2025
@@ -36,3 +37,6 @@ You can also find my articles on my [Google Scholar profile](https://scholar.goo
 2. **Composing Parameter-Efficient Modules with Arithmetic Operations** (NeurIPS 2023).  
    Jinghan Zhang, Shiqi Chen, **Junteng Liu**, Junxian He.  
    Co-author.
+{% endcapture %}
+
+{{ publications_content | markdownify }}
