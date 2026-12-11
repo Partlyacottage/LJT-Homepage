@@ -1,0 +1,33 @@
+name: Verify rendered Jekyll site
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1.328.0
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --baseurl "/LJT-Homepage"
+      - name: Verify rendered homepage and publications
+        run: |
+          test -f _site/index.html
+          test -f _site/publications/index.html
+          grep -q "Junteng Liu" _site/index.html
+          grep -q "jliugi@connect.ust.hk" _site/index.html
+          grep -q "SynLogic" _site/index.html
+          grep -q "SynLogic" _site/publications/index.html
+          grep -q "author__name" _site/index.html
+          grep -q "<h2" _site/publications/index.html
+          grep -q "<ol" _site/publications/index.html
+          ! grep -q "## 2025" _site/publications/index.html
+          echo "Rendered homepage and publications checks passed"
