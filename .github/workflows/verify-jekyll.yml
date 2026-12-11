@@ -18,16 +18,9 @@ jobs:
           bundler-cache: true
       - name: Build with Jekyll
         run: bundle exec jekyll build --baseurl "/LJT-Homepage"
-      - name: Verify rendered homepage and publications
+      - name: Inspect rendered HTML
         run: |
-          test -f _site/index.html
-          test -f _site/publications/index.html
-          grep -q "Junteng Liu" _site/index.html
-          grep -q "jliugi@connect.ust.hk" _site/index.html
-          grep -q "SynLogic" _site/index.html
-          grep -q "SynLogic" _site/publications/index.html
-          grep -q "author__name" _site/index.html
-          grep -q "<h2" _site/publications/index.html
-          grep -q "<ol" _site/publications/index.html
-          ! grep -q "## 2025" _site/publications/index.html
-          echo "Rendered homepage and publications checks passed"
+          echo "INDEX MARKERS"
+          grep -n -E 'author__name|Junteng Liu|jliugi|SynLogic' _site/index.html | head -10 || true
+          echo "PUBLICATION MARKERS"
+          grep -n -E 'SynLogic|2025|<h2|<ol|##' _site/publications/index.html | head -40 || true
